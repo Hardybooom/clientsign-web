@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClientSign — Review your design</title>
+<meta name="description" content="Review your design, tap to comment, and approve with one tap. No account needed.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">✓</span> ClientSign</div>
+  <div class="top-meta">
+    <span id="versionChip" class="chip chip-draft">Draft</span>
+    <span id="versionText" class="version-text">Version 1</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 id="projectTitle">Your design is ready</h1>
+    <p class="hint" id="hintText">Tap anywhere on the design to leave a comment. When it looks good, press <b>Approve</b>.</p>
+    <div id="statusBanner" class="status-banner" hidden></div>
+  </section>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stage">
+      <img id="designImg" alt="Design under review">
+      <img id="designImgBefore" alt="" class="before-img" hidden>
+      <div id="compareLine" class="compare-line" hidden></div>
+      <div id="pins"></div>
+      <div id="tapHint" class="tap-hint">👆 Tap the design to comment</div>
+    </div>
+    <div class="compare-bar" id="compareBar" hidden>
+      <span>Before</span>
+      <input type="range" id="compareSlider" min="0" max="100" value="50" aria-label="Compare before and after">
+      <span>After</span>
+    </div>
+    <div class="stage-tools">
+      <button id="compareBtn" class="tool-btn" hidden>⇄ Compare with previous version</button>
+      <button id="zoomBtn" class="tool-btn">🔍 Zoom</button>
+    </div>
+  </section>
+
+  <section class="comments">
+    <h2>Comments <span id="commentCount" class="count"></span></h2>
+    <div id="commentList"><p class="muted" id="noComments">No comments yet. Tap the design to add the first one.</p></div>
+  </section>
+
+  <section class="proof" id="proofCard" hidden>
+    <div class="proof-badge">✓ Approved</div>
+    <h2>Approval recorded</h2>
+    <p id="proofText"></p>
+    <img id="proofThumb" alt="Approved design">
+    <p class="muted small">Screenshot this card as your proof of approval.</p>
+  </section>
+</main>
+
+<div class="action-bar" id="actionBar">
+  <button id="revisionBtn" class="btn btn-revision">Request Revision</button>
+  <button id="approveBtn" class="btn btn-approve">✓ Approve</button>
+</div>
+
+<!-- Comment sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-label="Add comment">
+    <div class="sheet-head"><b id="sheetTitle">Add a comment</b><button id="sheetClose" class="x-btn">✕</button></div>
+    <label>Your name</label>
+    <input id="commentName" placeholder="e.g. Sarah (Kopi Senja)" autocomplete="name">
+    <label>What should change here?</label>
+    <textarea id="commentBody" rows="3" placeholder="e.g. Please make the price bigger"></textarea>
+    <button id="commentSave" class="btn btn-approve full">Post comment</button>
+  </div>
+</div>
+
+<!-- Decision sheet -->
+<div class="sheet-backdrop" id="decisionBackdrop" hidden>
+  <div class="sheet" role="dialog" aria-label="Confirm decision">
+    <div class="sheet-head"><b id="decisionTitle">Approve this design?</b><button id="decisionClose" class="x-btn">✕</button></div>
+    <p class="muted" id="decisionText">Your approval will be recorded with this version and time.</p>
+    <label>Your name</label>
+    <input id="decisionName" placeholder="Your name" autocomplete="name">
+    <button id="decisionConfirm" class="btn btn-approve full">Yes, approve</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
