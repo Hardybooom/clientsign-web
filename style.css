@@ -5,6 +5,7 @@
   --radius:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);padding-bottom:110px}
 .topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(12,14,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}

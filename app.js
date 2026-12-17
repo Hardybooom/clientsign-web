@@ -18,8 +18,15 @@
       headers: { 'apikey': CFG.SUPABASE_ANON, 'Authorization': 'Bearer ' + CFG.SUPABASE_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
       body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error('Server ' + r.status + ': ' + t.slice(0, 160)); });
+      if (!r.ok) return r.text().then(function (t) {
+        if (r.status === 404 || t.indexOf('does not exist') !== -1 || t.indexOf('relation') !== -1)
+          throw new Error('This review service is not fully set up yet. Please ask your designer to finish the ClientSign setup, then open this link again.');
+        throw new Error('The review server returned an error (' + r.status + '). Please try again in a moment.');
+      });
       return r.json();
+    }).catch(function (e) {
+      if (e && e.message && (e.message.indexOf('not fully set up') !== -1 || e.message.indexOf('review server') !== -1)) throw e;
+      throw new Error('Could not reach the review server. Check your connection and try again.');
     });
   }
 
@@ -174,7 +181,7 @@
     var done = function () {
       state.version.status = kind; state.approverName = name;
       $('decisionBackdrop').hidden = true;
-      renderStatus();
+      render();
       if (kind === 'approved') { showProof(); $('proofCard').scrollIntoView({ behavior: 'smooth' }); toast('Approved ✓ Thank you!'); }
       else toast('Revision request sent ✓');
       if (DEMO) demoSave();
