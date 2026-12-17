@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClientSign Studio — Send a design for approval</title>
+<meta name="description" content="Upload a design from your phone, get a client review link, and record a clear approval. No computer or account needed.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="designer.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">✓</span> ClientSign <span class="brand-sub">Studio</span></div>
+  <div class="top-meta"><a class="top-link" href="?demo=1">Client demo</a></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Send a design. Get a clear yes.</h1>
+    <p class="hint">Upload a design image from your phone or browser, send the link to your client on WhatsApp, and their approval is recorded per version. No Figma, no computer, no account.</p>
+  </section>
+
+  <!-- STEP 1: UPLOAD -->
+  <section class="card" id="uploadCard">
+    <h2><span class="step">1</span> Upload your design</h2>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <div class="dz-icon">🖼️</div>
+      <b id="dzTitle">Tap to choose an image</b>
+      <span class="muted small" id="dzSub">PNG or JPG from your gallery, Canva, or Figma export</span>
+    </label>
+    <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+    <div id="previewWrap" hidden>
+      <img id="previewImg" alt="Design preview">
+      <div class="preview-meta" id="previewMeta"></div>
+      <button class="tool-btn" id="changeImgBtn" type="button">Choose a different image</button>
+    </div>
+    <div id="localChecks" hidden>
+      <h3>Pre-send check <span class="muted small">(runs on your device)</span></h3>
+      <div id="checkList"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: PROJECT -->
+  <section class="card" id="projectCard">
+    <h2><span class="step">2</span> Name the project</h2>
+    <label class="fld-label" for="projectName">Project name</label>
+    <input id="projectName" class="fld" placeholder="e.g. Kopi Senja — Instagram Promo" autocomplete="off">
+    <label class="fld-label" for="versionLabel">Version label</label>
+    <select id="versionLabel" class="fld">
+      <option>Draft</option><option>Revision</option><option>Final</option>
+    </select>
+    <p class="muted small" id="addVersionNote" hidden></p>
+  </section>
+
+  <!-- STEP 3: SEND -->
+  <section class="card" id="sendCard">
+    <h2><span class="step">3</span> Send to your client</h2>
+    <button class="btn btn-approve full" id="sendBtn" disabled>Create client link →</button>
+    <div class="err" id="sendErr" hidden></div>
+    <div class="linkbox" id="linkBox" hidden></div>
+    <div class="btn-row" id="linkActions" hidden>
+      <button class="tool-btn" id="copyLinkBtn" type="button">Copy link</button>
+      <button class="tool-btn" id="copyWaBtn" type="button">Copy WhatsApp message</button>
+      <a class="tool-btn link-btn" id="openLinkBtn" href="#" target="_blank" rel="noopener">Open link</a>
+    </div>
+  </section>
+
+  <!-- AI CRITIC -->
+  <section class="card" id="criticCard">
+    <h2>🤖 AI Critic <span class="muted small">(optional, your own free key)</span></h2>
+    <p class="muted small">Paste your free Google Gemini API key — it stays in this browser on your device, and the image goes directly from your phone to Google. Note: Google's free tier may use submitted content to improve their products; skip this for sensitive client work. The pre-send check above always works without a key.</p>
+    <label class="fld-label" for="geminiKey">Gemini API key</label>
+    <input id="geminiKey" class="fld" type="password" placeholder="AIza…" autocomplete="off">
+    <label class="fld-label" for="aiLang">Critique language</label>
+    <select id="aiLang" class="fld"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select>
+    <button class="btn btn-primary full" id="aiBtn" disabled>Run AI Critique</button>
+    <div class="err" id="aiErr" hidden></div>
+    <div class="ai-out" id="aiOut" hidden></div>
+  </section>
+
+  <!-- MY PROJECTS -->
+  <section class="card" id="projectsCard">
+    <div class="card-head">
+      <h2>📁 My projects</h2>
+      <button class="tool-btn small-btn" id="refreshBtn" type="button">↻ Refresh</button>
+    </div>
+    <p class="muted small">Projects you created in this browser. Status updates when your client comments or approves.</p>
+    <div id="projectList"><p class="muted">Loading…</p></div>
+  </section>
+
+  <footer class="foot muted small">
+    ClientSign Studio works fully from your phone. Designers with a computer can also use the Figma plugin — same links, same approvals.
+  </footer>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="designer.js"></script>
+</body>
+</html>
